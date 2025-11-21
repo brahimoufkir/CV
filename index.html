@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yahya Oufkir - Développeur Full Stack & Ingénierie Logicielle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(72, 219, 251, 0.1) 0%, transparent 50%);
+            animation: backgroundMove 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(180deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7877c6, #ff6b6b);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #7877c6, #ff6b6b, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .hero .location {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .typing-effect {
+            display: inline-block;
+            border-right: 3px solid #7877c6;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7877c6, #ff6b6b);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(120, 119, 198, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(120, 119, 198, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #7877c6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 100px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #fff;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #7877c6, #ff6b6b);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(120, 119, 198, 0.1), rgba(255, 107, 107, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(120, 119, 198, 0.3);
+            border-color: rgba(120, 119, 198, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            color: #7877c6;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .card .date {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card li {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li::before {
+            content: '▹';
+            color: #7877c6;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .card a {
+            color: #48dbfb;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(120, 119, 198, 0.5);
+        }
+
+        .skill-category h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(120, 119, 198, 0.3), rgba(255, 107, 107, 0.3));
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, rgba(120, 119, 198, 0.6), rgba(255, 107, 107, 0.6));
+            transform: translateY(-2px);
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .language-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .language-item h4 {
+            color: #7877c6;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .language-item p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(120, 119, 198, 0.1);
+            border-color: #7877c6;
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #7877c6;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interests */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .interest-tag {
+            background: linear-gradient(135deg, rgba(120, 119, 198, 0.2), rgba(255, 107, 107, 0.2));
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .interest-tag:hover {
+            background: linear-gradient(135deg, rgba(120, 119, 198, 0.4), rgba(255, 107, 107, 0.4));
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+                font-size: 0.85rem;
+                padding: 0 10px;
+            }
+
+            .hero {
+                padding: 120px 20px 50px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À Propos</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#experience">Expérience</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#formation">Formation</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Yahya Oufkir</h1>
+            <p><span class="typing-effect">Étudiant en Génie Logiciel • Développeur Full Stack</span></p>
+            <p class="location">📍 Rabat, Maroc • 20 ans</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Me Contacter</a>
+                <a href="#projets" class="btn btn-secondary">Voir Mes Projets</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="apropos" class="fade-in-section">
+            <h2>À Propos</h2>
+            <div class="about-content">
+                <p>
+                    Étudiant en troisième année de licence en <strong>Ingénierie Logicielle</strong> à l'Université Mohammed V de Rabat, 
+                    je me spécialise dans le développement logiciel et la création d'applications web. Curieux, rigoureux et autonome, 
+                    je maîtrise plusieurs technologies modernes telles que <strong>React, Node.js, C++, Java et Python</strong>, et j'ai 
+                    réalisé différents projets académiques et personnels, allant d'une plateforme e-commerce à des visualisations de 
+                    données interactives en D3.js.
+                </p>
+                <br>
+                <p>
+                    Passionné par l'<strong>innovation</strong> et la <strong>cybersécurité</strong>, je m'investis dans l'apprentissage 
+                    continu pour concevoir des solutions fiables, performantes et sécurisées. Je souhaite poursuivre mes études en France 
+                    afin de renforcer mes compétences en génie logiciel et en sécurité des systèmes d'information, et contribuer à des 
+                    projets technologiques ambitieux et à fort impact.
+                </p>
+            </div>
+        </section>
+
+        <section id="projets" class="fade-in-section">
+            <h2>Projets Réalisés</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Plateforme e-commerce</h3>
+                    <p class="date">Septembre 2024 - Juin 2025 • Projet Académique</p>
+                    <p style="margin-bottom: 15px;"><strong>Technologies :</strong> React & Node.js</p>
+                    <ul>
+                        <li>Développement d'une application web complète en équipe</li>
+                        <li>Gestion des produits avec interface intuitive</li>
+                        <li>Système d'authentification sécurisé</li>
+                        <li>Panier d'achat et système de paiement intégré</li>
+                        <li>API REST avec Node.js/Express</li>
+                        <li>Collaboration via Git/GitHub</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Jeu Vidéo 2D Plateforme</h3>
+                    <p class="date">Octobre 2023 - Mai 2024 • Projet Autonome</p>
+                    <p style="margin-bottom: 15px;"><strong>Technologies :</strong> Godot Engine</p>
+                    <ul>
+                        <li>Création d'un jeu de plateforme inspiré de Mario</li>
+                        <li>Programmation du mouvement du personnage</li>
+                        <li>Gestion avancée des collisions et de la gravité</li>
+                        <li>Conception de plusieurs niveaux progressifs</li>
+                        <li>Optimisation du gameplay pour une expérience fluide</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Visualisation de Données Électorales</h3>
+                    <p class="date">Janvier 2024 - Mars 2024 • Projet Autonome</p>
+                    <p style="margin-bottom: 15px;"><strong>Technologies :</strong> D3.js, HTML, CSS</p>
+                    <ul>
+                        <li>Développement d'une visualisation interactive</li>
+                        <li>Création de graphiques dynamiques avec D3.js</li>
+                        <li>Stylisation moderne avec HTML/CSS</li>
+                        <li>Publication sur CodePen</li>
+                    </ul>
+                    <p style="margin-top: 15px;">
+                        <strong>Lien du projet :</strong><br>
+                        <a href="https://codepen.io/yahyaoufkir/project/full/ZjyeQx" target="_blank">
+                            https://codepen.io/yahyaoufkir/project/full/ZjyeQx
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="fade-in-section">
+            <h2>Expérience Professionnelle</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Stagiaire Développeur Python</h3>
+                    <p class="date">Avril 2024 - Mai 2024 • VodinIT, Rabat</p>
+                    <p style="margin-bottom: 15px;"><strong>Spécialisation :</strong> Automatisation & Web Scraping</p>
+                    <ul>
+                        <li>Automatisation d'un processus d'accès à une plateforme de vente en ligne avec Selenium (Python)</li>
+                        <li>Développement d'un script de connexion automatique à l'espace marchand</li>
+                        <li>Extraction (scraping) des données produits : prix, disponibilité, caractéristiques</li>
+                        <li>Nettoyage, structuration et export des données pour exploitation interne</li>
+                        <li>Tests, amélioration de la robustesse du script et documentation complète du processus</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="competences" class="fade-in-section">
+            <h2>Compétences Techniques</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>🎨 Développement Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">D3.js</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>⚙️ Développement Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">API REST</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Programmation</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🗄️ Bases de Données</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔒 Cybersécurité</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Wireshark</span>
+                        <span class="skill-tag">Nmap</span>
+                        <span class="skill-tag">Metasploit</span>
+                        <span class="skill-tag">Sécurité Web</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🛠️ Outils & Environnements</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Selenium</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📊 Compétences Méthodologiques</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Résolution de problèmes</span>
+                        <span class="skill-tag">Algorithmes</span>
+                        <span class="skill-tag">Optimisation</span>
+                        <span class="skill-tag">Travail en équipe</span>
+                        <span class="skill-tag">Gestion du temps</span>
+                        <span class="skill-tag">Autonomie</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="formation" class="fade-in-section">
+            <h2>Formation Académique</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Licence Professionnelle en Ingénierie Logicielle</h3>
+                    <p class="date">Septembre 2025 - En cours</p>
+                    <p><strong>Université Mohammed V – Faculté des Sciences de Rabat</strong></p>
+                    <p style="margin-top: 15px;">Formation avancée en développement logiciel, architecture des systèmes, et méthodologies de génie logiciel.</p>
+                </div>
+
+                <div class="card">
+                    <h3>DEUG en Développement Web</h3>
+                    <p class="date">Septembre 2023 - Juin 2025</p>
+                    <p><strong>Université Mohammed V – Faculté des Sciences de Rabat</strong></p>
+                    <p style="margin-top: 10px; color: #7877c6;">Mention : Assez bien</p>
+                    <p style="margin-top: 10px;">Formation fondamentale en programmation, développement web et bases de données.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Baccalauréat Sciences Mathématiques B</h3>
+                    <p class="date">Septembre 2022 - Juin 2023</p>
+                    <p><strong>Lycée Moulay Youssef, Rabat</strong></p>
+                    <p style="margin-top: 10px; color: #7877c6;">Mention : Passable</p>
+                    <p style="margin-top: 10px;">Spécialisation en mathématiques et sciences physiques.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="langues" class="fade-in-section">
+            <h2>Langues</h2>
+            <div class="languages-grid">
+                <div class="language-item">
+                    <h4>🇲🇦 Arabe</h4>
+                    <p>Langue maternelle</p>
+                </div>
+                <div class="language-item">
+                    <h4>🇫🇷 Français</h4>
+                    <p>Intermédiaire supérieur (B2)</p>
+                </div>
+                <div class="language-item">
+                    <h4>🇬🇧 Anglais</h4>
+                    <p>Intermédiaire (B1)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="interets" class="fade-in-section">
+            <h2>Centres d'Intérêt</h2>
+            <div class="interests-grid">
+                <span class="interest-tag">🔐 Cybersécurité</span>
+                <span class="interest-tag">🤖 Intelligence Artificielle</span>
+                <span class="interest-tag">🎮 Développement de Jeux Vidéo</span>
+                <span class="interest-tag">💻 Projets Open Source</span>
+                <span class="interest-tag">💪 Musculation</span>
+            </div>
+        </section>
+
+        <section id="contact" class="fade-in-section">
+            <h2>Me Contacter</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <a href="mailto:yahyaoufkir66@gmail.com">
+                        <div class="contact-icon">📧</div>
+                        <strong>Email</strong>
+                        <p>yahyaoufkir66@gmail.com</p>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="tel:+212708321
